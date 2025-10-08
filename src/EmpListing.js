@@ -43,7 +43,7 @@ const EmpListing = () => {
     <div className="container">
       <div className="card">
         <div className="card-title">
-          <h2>Employee Listing</h2>
+          <h2>도서 Listing</h2>
         </div>
         <div className="card-body">
           <div className="divbtn">
@@ -55,9 +55,12 @@ const EmpListing = () => {
             <thead className="bg-dark text-white">
               <tr>
                 <td>ID</td>
-                <td>Name</td>
-                <td>Email</td>
-                <td>Phone</td>
+                <td>책 제목</td>
+                <td>저자</td>
+                <td>출판사</td>
+                <td>언어</td>
+                <td>가격 (원)</td>
+                <td>출판연도</td>
                 <td>Action</td>
               </tr>
             </thead>
@@ -69,6 +72,9 @@ const EmpListing = () => {
                     <td>{item.name}</td>
                     <td>{item.email}</td>
                     <td>{item.phone}</td>
+                    <td>{item.language}</td>
+                    <td>{item.price}</td>
+                    <td>{item.year}</td>
                     <td>
                       <a
                         onClick={() => {

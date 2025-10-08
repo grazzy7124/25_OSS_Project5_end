@@ -1,17 +1,23 @@
 {
   "employee": [
     {
-      "id": 2,
-      "name": "plla",
-      "email": "jhbljs92@naver.com",
-      "phone": "01044261317",
-      "active": true
-    },
-    {
-      "id": 3,
+      "id": "1",
       "name": "mina",
       "email": "mina@naver.com",
       "phone": "01098765431",
+      "language": "한국어",
+      "price": "20,000",
+      "year": "2020",
+      "active": true
+    },
+    {
+      "id": "2",
+      "name": "절창",
+      "email": "구병모",
+      "phone": "문학동네",
+      "language": "한국어",
+      "price": "16,2000",
+      "year": "2025",
       "active": true
     }
   ]

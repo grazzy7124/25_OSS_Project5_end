@@ -6,13 +6,16 @@ const EmpCreate = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [language, setLanguage] = useState("");
+  const [price, setPrice] = useState("");
+  const [year, setYear] = useState("");
   const [active, setActive] = useState(true);
   const [validation, setValidation] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const empdata = { id, name, email, phone, active };
+    const empdata = { id, name, email, phone, language, price, year, active };
 
     fetch("http://localhost:8000/employee", {
       method: "POST",
@@ -44,14 +47,15 @@ const EmpCreate = () => {
                       <label>ID</label>
                       <input
                         value={id}
-                        disabled="disabled"
+                        onChange={(e) => setId(e.target.value)} 
+                        // disabled="disabled"
                         className="form-control"
                       ></input>
                     </div>
                   </div>
                   <div className="col-lg-12">
                     <div className="form-group">
-                      <label>Name</label>
+                      <label>책 제목</label>
                       <input
                         onMouseDown={(e) => setValidation(true)}
                         required
@@ -66,7 +70,7 @@ const EmpCreate = () => {
                   </div>
                   <div className="col-lg-12">
                     <div className="form-group">
-                      <label>Email</label>
+                      <label>저자</label>
                       <input
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -76,7 +80,7 @@ const EmpCreate = () => {
                   </div>
                   <div className="col-lg-12">
                     <div className="form-group">
-                      <label>Phone</label>
+                      <label>출판사</label>
                       <input
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
@@ -84,6 +88,37 @@ const EmpCreate = () => {
                       ></input>
                     </div>
                   </div>
+                  <div className="col-lg-12">
+                    <div className="form-group">
+                      <label>언어</label>
+                      <input
+                        value={language}
+                        onChange={(e) => setLanguage(e.target.value)}
+                        className="form-control"
+                      ></input>
+                    </div>
+                  </div>
+                  <div className="col-lg-12">
+                    <div className="form-group">
+                      <label>가격</label>
+                      <input
+                        value={price}
+                        onChange={(e) => setPrice(e.target.value)}
+                        className="form-control"
+                      ></input>
+                    </div>
+                  </div>
+                  <div className="col-lg-12">
+                    <div className="form-group">
+                      <label>출판연도</label>
+                      <input
+                        value={year}
+                        onChange={(e) => setYear(e.target.value)}
+                        className="form-control"
+                      ></input>
+                    </div>
+                  </div>
+
                   <div className="col-lg-12">
                     <div className="form-check">
                       <input

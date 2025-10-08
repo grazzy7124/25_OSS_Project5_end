@@ -27,14 +27,22 @@ const EmpDetail = () => {
         {empdata && (
           <div>
             <h2>
-              The Employee name is : <b>{empdata.name}</b> ({empdata.id})
+              책 제목 : <b>{empdata.name}</b> ({empdata.id})
             </h2>
-            <h3>Contact Details</h3>
             <h5>
-              Email is : <b>{empdata.email}</b>
+              저자 : <b>{empdata.email}</b>
             </h5>
             <h5>
-              Phone is : <b>{empdata.phone}</b>
+              출판사 : <b>{empdata.phone}</b>
+            </h5>
+            <h5>
+              언어 : <b>{empdata.language}</b>
+            </h5>
+            <h5>
+              가격 : <b>{empdata.price}</b>
+            </h5>
+            <h5>
+              출판연도 : <b>{empdata.year}</b>
             </h5>
             <Link className="btn btn-danger" to="/">
               Back to List
