@@ -1,10 +1,10 @@
 {
-  "employee": [
+  "book": [
     {
       "id": "1",
-      "name": "mina",
-      "email": "mina@naver.com",
-      "phone": "01098765431",
+      "title": "mina",
+      "authorName": "mina@naver.com",
+      "publisherName": "01098765431",
       "language": "한국어",
       "price": "20,000",
       "year": "2020",
@@ -12,12 +12,22 @@
     },
     {
       "id": "2",
-      "name": "절창",
-      "email": "구병모",
-      "phone": "문학동네",
+      "title": "절창",
+      "authorName": "구병모",
+      "publisherName": "문학동네",
       "language": "한국어",
       "price": "16,2000",
       "year": "2025",
+      "active": true
+    },
+    {
+      "id": "3",
+      "title": "책제목",
+      "authorName": "저자이름",
+      "publisherName": "출판사이름",
+      "language": "영어",
+      "price": "12,000",
+      "year": "2020",
       "active": true
     }
   ]

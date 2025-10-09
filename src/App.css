@@ -1,4 +1,5 @@
 .App {
+  background-color: antiquewhite;
   text-align: center;
 }
 
@@ -7,6 +8,7 @@
   pointer-events: none;
 }
 .btn {
+  /* background-color: aquamarine; */
   margin: 2px;
 }
 .divbtn {
@@ -19,8 +21,9 @@
 }
 
 .App-header {
+  margin-bottom: 10px;
   background-color: #282c34;
-  min-height: 100vh;
+  min-height: 10vh;
   display: flex;
   flex-direction: column;
   align-items: center;

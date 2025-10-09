@@ -17,7 +17,7 @@ const EmpCreate = () => {
     e.preventDefault();
     const empdata = { id, name, email, phone, language, price, year, active };
 
-    fetch("http://localhost:8000/employee", {
+    fetch("http://localhost:3000/book", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(empdata),

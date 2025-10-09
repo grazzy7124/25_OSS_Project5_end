@@ -6,18 +6,18 @@ const EmpEdit = () => {
   //const [empdata, setEmpdata] = useState({});
 
   useEffect(() => {
-    fetch("http://localhost:8000/employee/" + empid)
+    fetch("http://localhost:3000/book/" + empid)
       .then((res) => {
         return res.json();
       })
       .then((resp) => {
         setId(resp.id);
-        setName(resp.name);
-        setEmail(resp.email);
-        setPhone(resp.phone);
-        setPhone(resp.language);
-        setPhone(resp.price);
-        setPhone(resp.year);
+        setTitle(resp.title);
+        setAuthorName(resp.authorName);
+        setPublisherName(resp.publisherName);
+        setLanguage(resp.language);
+        setPrice(resp.price);
+        setYear(resp.year);
         setActive(resp.active);
       })
       .catch((err) => {
@@ -25,9 +25,9 @@ const EmpEdit = () => {
       });
   }, []);
   const [id, setId] = useState("");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+  const [title, setTitle] = useState("");
+  const [authorName, setAuthorName] = useState("");
+  const [publisherName, setPublisherName] = useState("");
   const [language, setLanguage] = useState("");
   const [price, setPrice] = useState("");
   const [year, setYear] = useState("");
@@ -37,9 +37,9 @@ const EmpEdit = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const empdata = { id, name, email, phone, language, price, year, active };
+    const empdata = { id, title, authorName, publisherName, language, price, year, active };
 
-    fetch("http://localhost:8000/employee/" + empid, {
+    fetch("http://localhost:3000/book/" + empid, {
       method: "PUT",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(empdata),
@@ -79,11 +79,11 @@ const EmpEdit = () => {
                       <input
                         onMouseDown={(e) => setValidation(true)}
                         required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
                         className="form-control"
                       ></input>
-                      {name.length === 0 && validation && (
+                      {title.length === 0 && validation && (
                         <span className="text-danger">Enter the name</span>
                       )}
                     </div>
@@ -92,8 +92,8 @@ const EmpEdit = () => {
                     <div className="form-group">
                       <label>저자</label>
                       <input
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        value={authorName}
+                        onChange={(e) => setAuthorName(e.target.value)}
                         className="form-control"
                       ></input>
                     </div>
@@ -102,8 +102,8 @@ const EmpEdit = () => {
                     <div className="form-group">
                       <label>출판사</label>
                       <input
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
+                        value={publisherName}
+                        onChange={(e) => setPublisherName(e.target.value)}
                         className="form-control"
                       ></input>
                     </div>

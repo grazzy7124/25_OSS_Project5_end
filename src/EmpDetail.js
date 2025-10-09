@@ -6,7 +6,7 @@ const EmpDetail = () => {
   const [empdata, setEmpdata] = useState({});
 
   useEffect(() => {
-    fetch("http://localhost:8000/employee/" + empid)
+    fetch("http://localhost:3000/book/" + empid)
       .then((res) => {
         return res.json();
       })
@@ -27,13 +27,13 @@ const EmpDetail = () => {
         {empdata && (
           <div>
             <h2>
-              책 제목 : <b>{empdata.name}</b> ({empdata.id})
+              책 제목 : <b>{empdata.title}</b> ({empdata.id})
             </h2>
             <h5>
-              저자 : <b>{empdata.email}</b>
+              저자 : <b>{empdata.authorName}</b>
             </h5>
             <h5>
-              출판사 : <b>{empdata.phone}</b>
+              출판사 : <b>{empdata.publisherName}</b>
             </h5>
             <h5>
               언어 : <b>{empdata.language}</b>

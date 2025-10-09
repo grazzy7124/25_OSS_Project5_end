@@ -8,7 +8,9 @@ import EmpDetail from "./EmpDetail";
 function App() {
   return (
     <div className="App">
-      <h1>React JS CRUD Opertations</h1>
+      <header class="App-header">
+        <h1>도서 관리 시스템</h1>
+      </header>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<EmpListing />}></Route>

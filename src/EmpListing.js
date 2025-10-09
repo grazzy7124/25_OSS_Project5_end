@@ -14,7 +14,7 @@ const EmpListing = () => {
   };
   const Removefunction = (id) => {
     if (window.confirm("Do you want to remove?")) {
-      fetch("http://localhost:8000/employee/" + id, {
+      fetch("http://localhost:3000/book/" + id, {
         method: "DELETE",
       })
         .then((res) => {
@@ -28,7 +28,7 @@ const EmpListing = () => {
   };
 
   useEffect(() => {
-    fetch("http://localhost:8000/employee")
+    fetch("http://localhost:3000/book")
       .then((res) => {
         return res.json();
       })
@@ -39,16 +39,27 @@ const EmpListing = () => {
         console.log(err.message);
       });
   }, []);
+
+  const confirmMessage = (() => {
+    alert("도서를 추가하시겠습니까?");
+    navigate("/employee/create");
+  });
+
   return (
+    
     <div className="container">
+      
       <div className="card">
         <div className="card-title">
           <h2>도서 Listing</h2>
         </div>
         <div className="card-body">
           <div className="divbtn">
-            <Link to="employee/create" className="btn btn-success">
+            <Link to="employee/create" className="btn btn-success" onClick={confirmMessage}>
               Add New (+)
+            </Link>
+            <Link className="btn btn-primary" to="/login">
+              Login
             </Link>
           </div>
           <table className="table table-bordered">
@@ -69,9 +80,9 @@ const EmpListing = () => {
                 empdata.map((item) => (
                   <tr key={item.id}>
                     <td>{item.id}</td>
-                    <td>{item.name}</td>
-                    <td>{item.email}</td>
-                    <td>{item.phone}</td>
+                    <td>{item.title}</td>
+                    <td>{item.authorName}</td>
+                    <td>{item.publisherName}</td>
                     <td>{item.language}</td>
                     <td>{item.price}</td>
                     <td>{item.year}</td>
